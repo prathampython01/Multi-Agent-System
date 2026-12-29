@@ -14,6 +14,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    database_url:SecretStr
+
     # Pinecone
     pinecone_api_key: SecretStr
     pinecone_index_name: str
@@ -30,8 +32,8 @@ class Settings(BaseSettings):
     google_api_key: SecretStr 
     embedding_model: str = "gemini-embedding-2"
 
-
-
+    #nemo
+    enable_nemo:bool = True
 
 
 @lru_cache
