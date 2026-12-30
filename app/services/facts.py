@@ -116,7 +116,7 @@ def save_user_facts(thread_id: str, text: str) -> dict[str, str]:
     Extract user facts and save them to Pinecone.
     """
 
-    from app.services.memory import upsert_fact
+    from app.services.vector import upsert_fact
 
     facts = extract_facts(text)
 
