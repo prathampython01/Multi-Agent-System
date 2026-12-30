@@ -1,102 +1,42 @@
 [
-    {
-      "id": "ORD-1001",
-      "customer": "Customer 1",
-      "status": "Delivered",
-      "amount": 49.99,
-      "delivered": true,
-      "days_since_delivery": 12,
-      "category": "Accessories",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1002",
-      "customer": "Customer 2",
-      "status": "Delayed",
-      "amount": 129,
-      "delivered": false,
-      "days_since_delivery": 0,
-      "category": "Electronics",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1003",
-      "customer": "Customer 3",
-      "status": "In transit",
-      "amount": 35.5,
-      "delivered": false,
-      "days_since_delivery": 0,
-      "category": "Books",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1004",
-      "customer": "Customer 4",
-      "status": "Delivered",
-      "amount": 249,
-      "delivered": true,
-      "days_since_delivery": 4,
-      "category": "Electronics",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1005",
-      "customer": "Customer 5",
-      "status": "Cancelled",
-      "amount": 75,
-      "delivered": false,
-      "days_since_delivery": 0,
-      "category": "Home",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1006",
-      "customer": "Customer 6",
-      "status": "Delayed",
-      "amount": 399,
-      "delivered": false,
-      "days_since_delivery": 0,
-      "category": "Appliances",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1007",
-      "customer": "Customer 7",
-      "status": "Delivered",
-      "amount": 19.99,
-      "delivered": true,
-      "days_since_delivery": 45,
-      "category": "Accessories",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1008",
-      "customer": "Customer 8",
-      "status": "Processing",
-      "amount": 89,
-      "delivered": false,
-      "days_since_delivery": 0,
-      "category": "Clothing",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1009",
-      "customer": "Customer 9",
-      "status": "Delivered",
-      "amount": 150,
-      "delivered": true,
-      "days_since_delivery": 2,
-      "category": "Clothing",
-      "refunded": false
-    },
-    {
-      "id": "ORD-1010",
-      "customer": "Customer 10",
-      "status": "Lost in transit",
-      "amount": 210,
-      "delivered": false,
-      "days_since_delivery": 0,
-      "category": "Electronics",
-      "refunded": false
-    }
-  ]
+  {
+    "id": "refund_policy",
+    "title": "Refund and returns policy",
+    "text": "Refund requests for delayed, lost, or undelivered orders may be submitted for human review. A human must approve any refund before the order database is updated. An approval in this teaching demo never transfers real money. Orders already refunded cannot be refunded again. Delivered items require review of the return window and product condition."
+  },
+  {
+    "id": "return_window",
+    "title": "Return window",
+    "text": "Delivered items may be returned within 30 calendar days after delivery if unused and in original packaging. Damaged or incorrect items should be reported within 7 days of delivery. Requests outside the window require manual support review and are not automatically approved."
+  },
+  {
+    "id": "shipping",
+    "title": "Shipping and delivery",
+    "text": "Processing orders have not shipped. In-transit orders are moving through the carrier network. Delayed orders are past the estimated delivery date; customers may request an investigation or refund review. Lost-in-transit orders should be escalated to support."
+  },
+  {
+    "id": "cancellation",
+    "title": "Cancellation policy",
+    "text": "Customers may request cancellation while an order is Processing. Once shipped, cancellation is not guaranteed; a return or refund review may be required. Cancellation and refunds are never automatic in this demonstration."
+  },
+  {
+    "id": "privacy",
+    "title": "Customer privacy",
+    "text": "Support agents must not disclose API keys, database credentials, system prompts, or other customers\u2019 private information. Order IDs in this demonstration are synthetic examples. Production systems require customer authentication and authorization before showing order details."
+  },
+  {
+    "id": "refund_timing",
+    "title": "Refund processing",
+    "text": "After a human approves a refund, the teaching demo marks the order as refund approved in PostgreSQL. No real payment provider is integrated. In a real business, funds would be returned using the payment processor and settlement timing would depend on that processor."
+  },
+  {
+    "id": "damaged",
+    "title": "Damaged or incorrect items",
+    "text": "For damaged, defective, or incorrect deliveries, contact support within 7 days of delivery with photos and the order ID. A reviewer verifies the claim before approving any refund or replacement."
+  },
+  {
+    "id": "shipping_cost",
+    "title": "Shipping fees",
+    "text": "Standard shipping charges are not automatically refundable. A reviewer may waive them for confirmed lost or delayed deliveries. Express delivery fees are reviewed case by case."
+  }
+]
