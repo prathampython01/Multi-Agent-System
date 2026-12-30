@@ -14,11 +14,19 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    #postgresql
     database_url:SecretStr
 
+    #amazon service
+    aws_api_key:str = ''
+    aws_access_key_id:str = ''
+    aws_secret_access_key:str = ''
+    aws_region: str = "ap-southeast-2"
+    aws_session_token:str = ''
+
     # Pinecone
-    pinecone_api_key: SecretStr
-    pinecone_index_name: str
+    pinecone_api_key: str = ''
+    pinecone_index_name: str = ''
     pinecone_namespace: str = ""
     pinecone_cloud: str = "aws"
     pinecone_region: str = "us-east-1"
@@ -29,8 +37,11 @@ class Settings(BaseSettings):
     langfuse_base_url: str = "https://us.cloud.langfuse.com"
 
     # embedding model
-    google_api_key: SecretStr 
+    groq_api_key: str = ''
     embedding_model: str = "gemini-embedding-2"
+
+    # chat model
+    chat_model: str = "openai/gpt-oss-120b"
 
     #nemo
     enable_nemo:bool = True
