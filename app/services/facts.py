@@ -105,9 +105,9 @@ def memory_question(question: str) -> bool:
     {question}
     """
 
-    result = intent_classifier.invoke(prompt)
-
-    return result.intent == "MEMORY"
+    result = llm.invoke(
+     f"{prompt}\n\nReply with only one word: MEMORY or OTHER. Do not call any tool.")
+    return result.content.strip().upper().startswith("MEMORY")
 
 
 

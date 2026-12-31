@@ -36,8 +36,8 @@ class State(TypedDict, total=False):
 
 def classify(q):
     q = q.lower()
-    if memory_question(q):
-        return "memory"
+
+    # 1. Refund requests must be handled first.
     if any(
         x in q
         for x in (
@@ -57,6 +57,8 @@ def classify(q):
         )
     ):
         return "refund"
+
+    # 2. Policy questions.
     if any(
         x in q
         for x in (
@@ -77,6 +79,12 @@ def classify(q):
         )
     ):
         return "policy"
+
+    # 3. Explicit order ID always goes to order agent.
+    if ORDER_RE.search(q):
+        return "status"
+
+    # 4. Other order-status questions.
     if any(
         x in q
         for x in (
@@ -92,6 +100,11 @@ def classify(q):
         )
     ):
         return "status"
+
+    # 5. Only now check conversation memory.
+    if memory_question(q):
+        return "memory"
+
     return "general"
 
 
@@ -104,7 +117,7 @@ def supervisor(s):
     oid = "ORD-" + match.group(1) if match else known.get("order_id", "")
     intent = classify(q)
     # The query is always searched against thread-isolated semantic memory.
-    memories = search_memories(tid, q)
+    memories = search_memories(tid, q) if intent == "memory" else []
     event(
         tid,
         "supervisor",
@@ -259,9 +272,9 @@ def build(checkpointer):
         ("approval_agent", approval_agent),
         ("answer_agent", answer_agent),
     ]:
-        g.add_node(name, fn)
-    g.add_edge(START, "supervisor")
-    g.add_conditional_edges(
+     g.add_node(name, fn)
+     g.add_edge(START, "supervisor")
+     g.add_conditional_edges(
         "supervisor",
         route,
         {

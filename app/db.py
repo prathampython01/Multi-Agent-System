@@ -19,7 +19,7 @@ def connect():
         raise RuntimeError("DATABASE_URL is required")
 
     return psycopg.connect(
-        get_settings().database_url.get_secret_value(),
+        get_settings().database_url,
         row_factory=dict_row,
     )
 
@@ -229,7 +229,7 @@ def message(thread, role, content):
 
 
 def history(thread, limit=12):
-    """Retrieve recent messages in chronological order."""
+    """Retrieve recent messages in order."""
 
     if not thread:
         raise ValueError("Thread ID is required")
@@ -436,7 +436,6 @@ def record_refund_request(thread_id, order_id, amount):
 def decide_refund_request(request_id, approved):
     """
     Approve or reject a refund request safely.
-
     Locks both the refund request and associated order
     to prevent conflicting concurrent modifications.
     """

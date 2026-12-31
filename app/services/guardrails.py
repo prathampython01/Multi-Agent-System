@@ -23,7 +23,7 @@ _BLOCK_PATTERNS = (
 
 @lru_cache(maxsize=1)
 def get_rails():
-    from nemoguardrails import LLMRails, RailsConfig
+    from nemoguardrails import LLMRails, RailsConfig #holds the rules and setting
 
     from app.services.llm import chat_model
 

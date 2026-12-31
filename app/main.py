@@ -1,11 +1,10 @@
-"""FastAPI API: real cloud services, durable conversation, isolated Pinecone memory."""
+"""FastAPI API: """
 
 import uuid, json, logging
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()  # makes LANGFUSE_* from .env visible to the Langfuse SDK
-
+load_dotenv()  
 from langfuse import observe, get_client
 from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.types import Command
@@ -15,13 +14,15 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 from app.config import get_settings
 from app.db import init, connect, message, event, policies, history, save_fact, facts
+from app.services.vector import policies as seed_policies, upsert_fact, index
+from app.db import policies as db_policies
 from app.services.guardrails import validate
 from app.services.facts import extract_facts
 from app.services.vector import policies, upsert_fact, index
 from app.agents.workflow import build
 
 BASE = Path(__file__).parent
-app = FastAPI(title="Enterprise Multi-Agent Support")
+app = FastAPI(title="Multi-Agent Support")
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=BASE / "templates")
 workflow = None
@@ -38,14 +39,13 @@ def startup():
     checkpointer = _checkpoint_context.__enter__()
     checkpointer.setup()
     workflow = build(checkpointer)
-    # Fail startup loudly if Pinecone/Bedrock ingestion cannot initialize.
-    result = policies(policies())
+    result = seed_policies(db_policies())
     event("system", "knowledge_seeded", result)
 
 
 @app.on_event("shutdown")
 def shutdown():
-    get_client().flush()  # send any traces still in the queue
+    get_client().flush() 
     if _checkpoint_context is not None:
         _checkpoint_context.__exit__(None, None, None)
 
@@ -173,7 +173,7 @@ def health():
 @app.get("/api/knowledge")
 def knowledge():
     return {
-        "documents": [{"id": d["id"], "title": d["title"]} for d in policies()],
+        "documents": [{"id": d["id"], "title": d["title"]} for d in db_policies()],
         "source": "pinecone",
     }
 
