@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: support    # local development only
+      POSTGRES_DB: support
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U support"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      # overrides any DATABASE_URL in .env
+      DATABASE_URL: postgresql://support:support@db:5432/support
+    ports:
+      - "127.0.0.1:8000:8000"       # only your own computer can reach it
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
